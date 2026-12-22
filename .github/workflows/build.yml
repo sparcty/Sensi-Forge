@@ -1,11 +1,15 @@
 name: Build APK
 on: [push, workflow_dispatch]
+env:
+  DB_URL: ""
+  AI_URL: ""
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o '*.zip' -d p
+      - run: unzip -o SensiForge.zip -d p
+      - run: echo "window.SF={db:'${DB_URL%/}',ai:'$AI_URL'};" > p/app/src/main/assets/config.js
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
