@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "$(ls SensiForge_v*.zip | sort -V | tail -1)" -d p
+      - run: unzip -o "$(ls SensiForge_v*.*.zip | sort -V | tail -1)" -d p
       - run: echo "window.SF={db:'${DB_URL%/}',ai:'$AI_URL'};" > p/app/src/main/assets/config.js
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
