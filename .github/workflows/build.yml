@@ -1,7 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
 env:
-  DB_URL: ""
+  DB_URL: "https://sensi-forge-7d59a-default-rtdb.europe-west1.firebasedatabase.app"
   AI_URL: ""
 jobs:
   build:
